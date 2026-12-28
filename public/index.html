@@ -1,1 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8e2633">
+  <meta name="description" content="Book photography with Photos by Maria Nicholas. Livestock shows, portraits, sports action and events.">
+  <title>Photos by Maria Nicholas | Photography Booking</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="side-brand" href="#home"><img src="/logo.jpeg" alt="Photos by Maria Nicholas logo"></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav id="mainNav" class="side-nav">
+      <a href="#home" class="active" data-view="home"><span>⌂</span> Overview</a>
+      <a href="#bookings" data-view="bookings"><span>▣</span> Bookings</a>
+      <a href="#calendar" data-view="calendar"><span>▦</span> Calendar</a>
+      <a href="#payments" data-view="payments"><span>$</span> Payments</a>
+      <a href="#performance" data-view="performance"><span>↗</span> Performance</a>
+      <a href="#galleries" data-view="galleries"><span>▧</span> Galleries</a>
+      <a href="#contact" data-view="contact"><span>✉</span> Contact</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="profile-chip"><div class="avatar">M</div><div><strong>Maria Nicholas</strong><small>Photography studio</small></div></div></div>
+  </aside>
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+      <div class="topbar-title"><span class="eyebrow">PHOTOS BY MARIA NICHOLAS</span><strong id="currentViewTitle">Overview</strong></div>
+      <a class="top-book" href="#bookings" data-view="bookings">＋ New booking</a>
+    </header>
+<main>
+<section class="dashboard-view app-view active-view" id="dashboard">
+  <div class="welcome-row"><div><p class="eyebrow">YOUR STUDIO AT A GLANCE</p><h1>Welcome back, Maria <span>♡</span></h1><p class="muted">Here’s what’s happening with your photography business.</p></div><a class="btn" href="#bookings" data-view="bookings">＋ Create booking</a></div>
+  <div class="dashboard-stats">
+    <article class="dash-stat"><div class="stat-top"><span>Bookings</span><span class="stat-symbol">▣</span></div><strong id="dashBookings">—</strong><small>All booking requests</small></article>
+    <article class="dash-stat"><div class="stat-top"><span>Confirmed</span><span class="stat-symbol">✓</span></div><strong id="dashConfirmed">—</strong><small>Approved sessions</small></article>
+    <article class="dash-stat"><div class="stat-top"><span>Paid revenue</span><span class="stat-symbol">$</span></div><strong id="dashRevenue">—</strong><small>Payments received</small></article>
+    <article class="dash-stat"><div class="stat-top"><span>Next session</span><span class="stat-symbol">◷</span></div><strong class="next-session" id="dashNext">—</strong><small>Upcoming appointment</small></article>
+  </div>
+  <div class="dashboard-columns">
+    <article class="panel dash-panel"><div class="panel-title-row"><div><p class="eyebrow">QUICK ACTIONS</p><h3>What would you like to do?</h3></div></div>
+      <div class="quick-actions">
+        <a href="#bookings" data-view="bookings"><span>＋</span><strong>New booking</strong><small>Add a customer request</small></a>
+        <a href="#calendar" data-view="calendar"><span>▦</span><strong>View calendar</strong><small>Check your schedule</small></a>
+        <a href="#payments" data-view="payments"><span>$</span><strong>Payments</strong><small>Manage checkout</small></a>
+        <a href="#performance" data-view="performance"><span>↗</span><strong>Reports</strong><small>See business activity</small></a>
+      </div>
+    </article>
+    <article class="panel dash-panel"><div class="panel-title-row"><div><p class="eyebrow">YOUR SERVICES</p><h3>Photography packages</h3></div><a href="#bookings" data-view="bookings">View all</a></div>
+      <div class="mini-service"><span class="mini-icon">✧</span><div><strong>Livestock & show coverage</strong><small>From $15</small></div></div>
+      <div class="mini-service"><span class="mini-icon">◉</span><div><strong>Portrait experience</strong><small>From $25</small></div></div>
+      <div class="mini-service"><span class="mini-icon">◎</span><div><strong>Sports & action photography</strong><small>Contact for availability</small></div></div>
+    </article>
+  </div>
+  <div class="panel dashboard-tip"><span class="tip-icon">✦</span><div><strong>Your photography business, all in one place.</strong><p>Use the menu to manage booking requests, keep an eye on your calendar, and track payments.</p></div></div>
+</section>
+<section class="hero app-view" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow">PHOTOGRAPHY • PRINTS • MEMORIES</p>
+    <h1>Your moments.<br><span>Beautifully captured.</span></h1>
+    <p>From the show ring to the sidelines, let’s preserve the moments you never want to forget.</p>
+    <a class="btn" href="#bookings">Book a photography session</a>
+  </div>
+  <div class="hero-mark"><img src="/logo.jpeg" alt="Photos by Maria Nicholas"></div>
+</section>
 
+<section class="section app-view" id="bookings">
+  <div class="section-heading"><p class="eyebrow">LET'S GET YOU BOOKED</p><h2>Photography bookings</h2><p>Choose a service, select an available date and time, and send your request.</p></div>
+  <div class="booking-layout">
+    <div class="panel">
+      <h3>Choose your photography service</h3>
+      <div id="serviceList" class="service-list"></div>
+    </div>
+    <form id="bookingForm" class="panel booking-form">
+      <h3>Your booking details</h3>
+      <label>Your name<input name="customer_name" required placeholder="Full name"></label>
+      <div class="two-col">
+        <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Phone number<input name="phone" type="tel" placeholder="(903) 555-0123"></label>
+      </div>
+      <label>Session date<input type="date" name="session_date" id="sessionDate" required></label>
+      <label>Available time<select name="session_time" id="sessionTime" required><option value="">Choose a date first</option></select></label>
+      <label>Anything I should know?<textarea name="notes" rows="3" placeholder="Event name, exhibitor, animal, team, special requests…"></textarea></label>
+      <button class="btn full" type="submit">Send booking request</button>
+      <p class="small muted">Your date is not confirmed until Maria reviews your request. Checkout is available after payment setup.</p>
+      <div id="bookingMessage" class="message" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="section tinted app-view" id="calendar">
+  <div class="section-heading"><p class="eyebrow">PLAN AHEAD</p><h2>Booking calendar</h2><p>Browse the month and see dates with existing booking requests.</p></div>
+  <div class="calendar panel">
+    <div class="calendar-head"><button id="prevMonth" class="icon-btn" aria-label="Previous month">‹</button><h3 id="monthLabel"></h3><button id="nextMonth" class="icon-btn" aria-label="Next month">›</button></div>
+    <div class="calendar-grid weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="calendar-grid" id="calendarDays"></div>
+    <div class="legend"><span><i class="dot booked"></i> Booking request</span><span><i class="dot selected"></i> Selected date</span></div>
+    <p id="calendarHint" class="small muted">Select a date to start a booking.</p>
+  </div>
+</section>
+
+<section class="section app-view" id="payments">
+  <div class="section-heading"><p class="eyebrow">SIMPLE & SECURE</p><h2>Payments</h2><p>Pay online for your photography booking once your request has been reviewed.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon">♡</div><h3>Convenient checkout</h3><p>Secure card payments through Stripe Checkout. Your card details are handled by Stripe, not stored on this website.</p></article>
+    <article class="feature-card"><div class="feature-icon">✓</div><h3>Payment tracking</h3><p>Keep track of booking and payment status from the business dashboard.</p></article>
+    <article class="feature-card"><div class="feature-icon">$</div><h3>Clear package pricing</h3><p>Choose the photography package that fits the moments you want captured.</p></article>
+  </div>
+  <p class="notice">Online payments are not active until Maria connects a Stripe account and adds the private Stripe key in Cloudflare.</p>
+</section>
+
+<section class="section tinted app-view" id="performance">
+  <div class="section-heading"><p class="eyebrow">BUSINESS OVERVIEW</p><h2>Performance dashboard</h2><p>A private snapshot of bookings, paid orders, revenue and upcoming sessions.</p></div>
+  <div class="admin-panel panel">
+    <div class="admin-login"><label>Admin access key<input id="adminKey" type="password" placeholder="Enter your private admin key"></label><button class="btn" id="loadStats">View performance</button></div>
+    <div id="stats" class="stats-grid">
+      <div class="stat"><span>Total bookings</span><strong>—</strong></div><div class="stat"><span>Confirmed</span><strong>—</strong></div><div class="stat"><span>Paid bookings</span><strong>—</strong></div><div class="stat"><span>Paid revenue</span><strong>—</strong></div>
+    </div>
+    <div id="upcomingWrap" hidden><h3>Upcoming bookings</h3><div id="upcoming"></div></div>
+    <p id="adminMessage" class="message" role="status"></p>
+  </div>
+</section>
+
+<section class="section app-view" id="galleries">
+  <div class="section-heading"><p class="eyebrow">A FEW OF MY FAVORITES</p><h2>Photography galleries</h2><p>Explore the kinds of moments I love capturing.</p></div>
+  <div class="gallery-grid">
+    <article class="gallery-tile livestock"><div><span>01</span><h3>Livestock shows</h3><p>Show-ring moments, showmanship and hot shots.</p></div></article>
+    <article class="gallery-tile sports"><div><span>02</span><h3>Sports action</h3><p>The hustle, the teamwork and the big plays.</p></div></article>
+    <article class="gallery-tile portraits"><div><span>03</span><h3>Portraits & events</h3><p>Milestones, celebrations and memories.</p></div></article>
+  </div>
+  <p class="small muted">Replace these sample gallery panels with your own selected photographs before publishing.</p>
+</section>
+
+<section class="contact-band app-view" id="contact"><div><p class="eyebrow">LET'S MAKE MEMORIES</p><h2>Have a question or a special request?</h2><p>Reach out and let's talk about what you need photographed or printed.</p></div><a class="btn light" href="tel:+19038158394">Call (903) 815-8394</a></section>
+</main>
+<footer><img src="/logo.jpeg" alt=""><p>© <span id="year"></span> Photos by Maria Nicholas. All rights reserved.</p></footer>
+  </div>
+</div>
+<nav class="mobile-tabs" id="mobileTabs">
+  <a href="#dashboard" data-view="dashboard" class="active"><span>⌂</span><small>Home</small></a>
+  <a href="#bookings" data-view="bookings"><span>▣</span><small>Bookings</small></a>
+  <a href="#calendar" data-view="calendar"><span>▦</span><small>Calendar</small></a>
+  <a href="#payments" data-view="payments"><span>$</span><small>Payments</small></a>
+  <a href="#performance" data-view="performance"><span>↗</span><small>Stats</small></a>
+</nav>
+<script src="/app.js"></script>
+</body></html>
