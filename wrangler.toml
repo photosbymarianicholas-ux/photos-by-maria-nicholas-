@@ -1,0 +1,8 @@
+name = "photos-by-maria-nicholas"
+compatibility_date = "2026-12-27"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "photos-by-maria-bookings"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
