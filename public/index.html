@@ -69,8 +69,18 @@
   <div class="section-heading"><p class="eyebrow">LET'S GET YOU BOOKED</p><h2>Photography bookings</h2><p>Choose a service, select an available date and time, and send your request.</p></div>
   <div class="booking-layout">
     <div class="panel">
-      <h3>Choose your photography service</h3>
-      <div id="serviceList" class="service-list"></div>
+      <h3>Choose your photography session</h3>
+      <label>Session type
+        <select id="serviceCategory" name="service_category">
+          <option value="livestock">Livestock & Show Photography</option>
+          <option value="portraits">Portrait Sessions</option>
+          <option value="hotshots">Hot Shots</option>
+        </select>
+      </label>
+      <label>Choose your package
+        <select id="servicePackage" name="service_id"></select>
+      </label>
+      <div id="serviceDescription" class="service-description" aria-live="polite"></div>
     </div>
     <form id="bookingForm" class="panel booking-form">
       <h3>Your booking details</h3>
@@ -79,9 +89,21 @@
         <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
         <label>Phone number<input name="phone" type="tel" placeholder="(903) 555-0123"></label>
       </div>
-      <label>Session date<input type="date" name="session_date" id="sessionDate" required></label>
-      <label>Available time<select name="session_time" id="sessionTime" required><option value="">Choose a date first</option></select></label>
-      <label>Anything I should know?<textarea name="notes" rows="3" placeholder="Event name, exhibitor, animal, team, special requests…"></textarea></label>
+      <label>Preferred session date (optional)<input type="date" name="session_date" id="sessionDate"></label>
+      <label>Preferred time (optional)<select name="session_time" id="sessionTime"><option value="">I'm flexible — Maria can suggest a time</option></select></label>
+      <div id="locationChoice" class="conditional-field" hidden>
+        <label>Portrait location
+          <select name="session_location" id="sessionLocation">
+            <option value="">Choose a location</option>
+            <option value="Studio">Studio</option>
+            <option value="Outdoor">Outdoor</option>
+            <option value="Either">Either — I'm flexible</option>
+          </select>
+        </label>
+      </div>
+      <label>Pinterest inspiration link (optional)<input type="url" name="inspiration_link" placeholder="Paste a Pinterest board or pin link"></label>
+      <label>Anything I should know?<textarea name="notes" rows="3" placeholder="Event name, exhibitor, animal, team, ideas, special requests…"></textarea></label>
+      <p class="small muted">Have inspiration photos saved on your device? You can share them with Maria after she receives your request. Secure photo uploads will be added once the website's file storage is connected.</p>
       <button class="btn full" type="submit">Send booking request</button>
       <p class="small muted">Your date is not confirmed until Maria reviews your request. Checkout is available after payment setup.</p>
       <div id="bookingMessage" class="message" role="status"></div>
