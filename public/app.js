@@ -11,15 +11,15 @@ document.addEventListener("click",e=>{
   if(link){e.preventDefault();showView(link.dataset.view);}
 });
 const services = [
-  {id:"contest",name:"Individual Contest Coverage",price:15,desc:"One exhibitor, one contest, edited digital images and a private gallery."},
-  {id:"showmanship",name:"Showmanship Collection",price:25,desc:"Showmanship coverage with edited images and a private gallery."},
-  {id:"show-ring",name:"The Show Ring",price:35,desc:"Coverage of one scheduled class and a private gallery."},
-  {id:"champion",name:"The Champion Experience",price:75,desc:"Hot shots, show-ring action, pop-up portraits and candid moments."},
-  {id:"portrait",name:"The Portrait Experience",price:25,desc:"Pop-up studio portraits with your animal and a private gallery."},
-  {id:"hotshots-1",name:"Hotshots — 1 Digital Image",price:10,desc:"One selected digital image."},
-  {id:"hotshots-3",name:"Hotshots — 3 Digital Images",price:25,desc:"Three selected digital images."},
-  {id:"hotshots-5",name:"Hotshots — 5 Digital Images",price:35,desc:"Five selected digital images."},
-  {id:"hotshots-gallery",name:"Hotshots — Full Individual Gallery",price:55,desc:"Full individual gallery with more than five digital images."}
+  {id:"contest",category:"livestock",name:"Individual Contest Coverage",price:15,desc:"One exhibitor, one contest, professionally edited digital images and a private gallery after the show."},
+  {id:"showmanship",category:"livestock",name:"Showmanship Collection",price:25,desc:"One exhibitor, Showmanship coverage, professionally edited digital images and a private gallery after the show."},
+  {id:"show-ring",category:"livestock",name:"The Show Ring",price:35,desc:"One scheduled class, professionally edited images and a private gallery after the show."},
+  {id:"champion",category:"livestock",name:"The Champion Experience",price:75,desc:"Hot shots, show-ring action, pop-up portraits, candid moments and a private gallery."},
+  {id:"portrait",category:"portraits",name:"The Portrait Experience",price:25,desc:"Pop-up studio session, individual portraits with your animal, edited digital images and a private gallery."},
+  {id:"hotshots-1",category:"hotshots",name:"1 Digital Image",price:10,desc:"One selected hot shot digital image."},
+  {id:"hotshots-3",category:"hotshots",name:"3 Digital Images",price:25,desc:"Three selected hot shot digital images."},
+  {id:"hotshots-5",category:"hotshots",name:"5 Digital Images",price:35,desc:"Five selected hot shot digital images."},
+  {id:"hotshots-gallery",category:"hotshots",name:"Full Individual Gallery",price:55,desc:"Full individual hot shots gallery with more than five digital images."}
 ];
 const $ = s => document.querySelector(s);
 let selectedService = services[0].id;
@@ -28,10 +28,23 @@ let selectedDate = "";
 let monthBookings = [];
 
 function renderServices(){
-  $("#serviceList").innerHTML = services.map((s,i)=>`
-    <label class="service-option"><input type="radio" name="service_id" value="${s.id}" ${i===0?"checked":""}>
-      <span><strong>${s.name}</strong><small>${s.desc}</small></span><span class="price">$${s.price}</span></label>`).join("");
-  $("#serviceList").addEventListener("change",e=>{if(e.target.name==="service_id") selectedService=e.target.value;});
+  const category=$("#serviceCategory"), packageSelect=$("#servicePackage");
+  const updateDescription=()=>{
+    const s=services.find(item=>item.id===packageSelect.value);
+    selectedService=s?.id||"";
+    $("#serviceDescription").innerHTML=s?`<strong>$${s.price}</strong><span>${s.desc}</span>`:"";
+  };
+  const refresh=()=>{
+    const options=services.filter(s=>s.category===category.value);
+    packageSelect.innerHTML=options.map(s=>`<option value="${s.id}">${s.name} — $${s.price}</option>`).join("");
+    updateDescription();
+    $("#locationChoice").hidden=category.value!=="portraits";
+    $("#sessionLocation").required=category.value==="portraits";
+    if(category.value!=="portraits") $("#sessionLocation").value="";
+  };
+  category.addEventListener("change",refresh);
+  packageSelect.addEventListener("change",updateDescription);
+  refresh();
 }
 function localISO(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 function renderCalendar(){
@@ -65,10 +78,10 @@ function chooseDate(date){
 }
 function loadTimes(){
   const date=$("#sessionDate").value, select=$("#sessionTime");
-  if(!date){select.innerHTML='<option value="">Choose a date first</option>';return;}
+  if(!date){select.innerHTML='<option value="">I'm flexible — Maria can suggest a time</option>';return;}
   const taken=monthBookings.filter(b=>b.session_date===date).map(b=>b.session_time);
   const times=["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
-  select.innerHTML='<option value="">Choose a time</option>'+times.map(t=>`<option value="${t}" ${taken.includes(t)?"disabled":""}>${new Date(`2000-01-01T${t}:00`).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}${taken.includes(t)?" — requested":""}</option>`).join("");
+  select.innerHTML='<option value="">I'm flexible — Maria can suggest a time</option>'+times.map(t=>`<option value="${t}" ${taken.includes(t)?"disabled":""}>${new Date(`2000-01-01T${t}:00`).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}${taken.includes(t)?" — requested":""}</option>`).join("");
 }
 $("#prevMonth").addEventListener("click",()=>{monthCursor.setMonth(monthCursor.getMonth()-1);loadMonth();});
 $("#nextMonth").addEventListener("click",()=>{monthCursor.setMonth(monthCursor.getMonth()+1);loadMonth();});
@@ -80,7 +93,7 @@ $("#bookingForm").addEventListener("submit",async e=>{
     const response=await fetch("/api/bookings",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
     const result=await response.json(); if(!response.ok) throw new Error(result.error||"Could not submit booking.");
     msg.textContent="Thank you! Your request was received. Maria will follow up to confirm your session.";
-    e.currentTarget.reset(); selectedDate=""; await loadMonth(); $("#sessionTime").innerHTML='<option value="">Choose a date first</option>';
+    e.currentTarget.reset(); selectedDate=""; renderServices(); await loadMonth(); $("#sessionTime").innerHTML='<option value="">I'm flexible — Maria can suggest a time</option>';
   }catch(err){msg.textContent=err.message+" If this is a preview, connect the Cloudflare database first.";}
 });
 $("#loadStats").addEventListener("click",async()=>{
