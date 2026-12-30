@@ -85,7 +85,7 @@ function loadTimes(){
 }
 $("#prevMonth").addEventListener("click",()=>{monthCursor.setMonth(monthCursor.getMonth()-1);loadMonth();});
 $("#nextMonth").addEventListener("click",()=>{monthCursor.setMonth(monthCursor.getMonth()+1);loadMonth();});
-$("#sessionDate").addEventListener("change",e=>{selectedDate=e.target.value;monthCursor=new Date(selectedDate+"T12:00:00");loadMonth();loadTimes();});
+$("#sessionDate").addEventListener("change",e=>{selectedDate=e.target.value;if(selectedDate)monthCursor=new Date(selectedDate+"T12:00:00");loadMonth();loadTimes();});
 $("#bookingForm").addEventListener("submit",async e=>{
   e.preventDefault(); const msg=$("#bookingMessage"); msg.textContent="Sending your booking request…";
   const data=Object.fromEntries(new FormData(e.currentTarget).entries());
@@ -93,7 +93,7 @@ $("#bookingForm").addEventListener("submit",async e=>{
     const response=await fetch("/api/bookings",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
     const result=await response.json(); if(!response.ok) throw new Error(result.error||"Could not submit booking.");
     msg.textContent="Thank you! Your request was received. Maria will follow up to confirm your session.";
-    e.currentTarget.reset(); selectedDate=""; renderServices(); await loadMonth(); $("#sessionTime").innerHTML='<option value="">I'm flexible — Maria can suggest a time</option>';
+    e.currentTarget.reset(); selectedDate=""; $("#serviceCategory").dispatchEvent(new Event("change")); await loadMonth(); $("#sessionTime").innerHTML='<option value="">I'm flexible — Maria can suggest a time</option>';
   }catch(err){msg.textContent=err.message+" If this is a preview, connect the Cloudflare database first.";}
 });
 $("#loadStats").addEventListener("click",async()=>{
