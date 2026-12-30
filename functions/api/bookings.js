@@ -23,24 +23,33 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   const body = await request.json().catch(() => null);
   if (!body) return json({ error: "Invalid request." }, 400);
-  const required = ["customer_name", "email", "service_id", "session_date", "session_time"];
-  if (required.some(k => !String(body[k] || "").trim())) return json({ error: "Please complete all required fields." }, 400);
+  const required = ["customer_name", "email", "service_id"];
+  if (required.some(k => !String(body[k] || "").trim())) return json({ error: "Please complete your name, email and package selection." }, 400);
   if (!/^\S+@\S+\.\S+$/.test(body.email)) return json({ error: "Enter a valid email address." }, 400);
 
   const service = await env.DB.prepare("SELECT id FROM services WHERE id=? AND active=1").bind(body.service_id).first();
   if (!service) return json({ error: "That service is not available." }, 400);
 
-  const conflict = await env.DB.prepare(
-    "SELECT id FROM bookings WHERE session_date=? AND session_time=? AND status!='cancelled' LIMIT 1"
-  ).bind(body.session_date, body.session_time).first();
-  if (conflict) return json({ error: "That time was just booked. Please choose another time." }, 409);
+  const preferredDate = String(body.session_date || "").trim();
+  const preferredTime = String(body.session_time || "").trim();
+  if (preferredDate && preferredTime) {
+    const conflict = await env.DB.prepare(
+      "SELECT id FROM bookings WHERE session_date=? AND session_time=? AND status!='cancelled' LIMIT 1"
+    ).bind(preferredDate, preferredTime).first();
+    if (conflict) return json({ error: "That time was just requested. Please choose another time or leave the time flexible." }, 409);
+  }
+  const extraDetails = [
+    body.session_location ? "Portrait location: " + body.session_location : "",
+    body.inspiration_link ? "Pinterest inspiration: " + body.inspiration_link : ""
+  ].filter(Boolean).join("\n");
+  const notes = [String(body.notes || "").trim(), extraDetails].filter(Boolean).join("\n\n");
 
   const id = crypto.randomUUID();
   await env.DB.prepare(
     `INSERT INTO bookings (id, customer_name, email, phone, service_id, session_date, session_time, notes)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
   ).bind(id, body.customer_name.trim(), body.email.trim(), body.phone || "", body.service_id,
-    body.session_date, body.session_time, body.notes || "").run();
+    preferredDate, preferredTime, notes).run();
 
   return json({ booking_id: id, message: "Your booking request has been received." }, 201);
 }
