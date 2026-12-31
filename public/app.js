@@ -152,7 +152,8 @@
   $("#quickAddForm")?.addEventListener("submit", async event => {
     event.preventDefault();
     const form = event.currentTarget, message = $("#quickAddMessage");
-    const token = $("#adminKey")?.value || "";
+    const token = data.admin_token || "";
+    delete data.admin_token;
     if (!token) {
       message.textContent = "Please enter your Admin access key on the Performance page first.";
       return;
@@ -243,6 +244,7 @@
 
   if ($("#year")) $("#year").textContent = new Date().getFullYear();
   if ($("#serviceCategory")) renderPackages();
+  renderQuickPackages();
   loadTimes();
   showView("dashboard");
   loadMonth();
