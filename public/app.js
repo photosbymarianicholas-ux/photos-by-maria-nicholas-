@@ -152,14 +152,14 @@
   $("#quickAddForm")?.addEventListener("submit", async event => {
     event.preventDefault();
     const form = event.currentTarget, message = $("#quickAddMessage");
+    const data = Object.fromEntries(new FormData(form).entries());
     const token = data.admin_token || "";
     delete data.admin_token;
     if (!token) {
-      message.textContent = "Please enter your Admin access key on the Performance page first.";
+      message.textContent = "Please enter your admin access key.";
       return;
     }
     message.textContent = "Saving appointment…";
-    const data = Object.fromEntries(new FormData(form).entries());
     const service = services.find(item => item.id === data.service_id);
     data.service_name = service?.name || data.service_id;
     data.service_description = service?.desc || "";
