@@ -3,15 +3,38 @@
   const $ = (selector) => document.querySelector(selector);
   const viewTitles = { dashboard:"Overview", home:"Home", bookings:"Bookings", calendar:"Calendar", payments:"Payments", performance:"Performance", galleries:"Galleries", contact:"Contact" };
   const services = [
-    {id:"contest",category:"livestock",name:"Individual Contest Coverage",price:15,desc:"One exhibitor, one contest, professionally edited digital images and a private gallery after the show."},
-    {id:"showmanship",category:"livestock",name:"Showmanship Collection",price:25,desc:"Showmanship coverage with professionally edited images and a private gallery after the show."},
-    {id:"show-ring",category:"livestock",name:"The Show Ring",price:35,desc:"One scheduled class captured, with professionally edited images and a private gallery."},
-    {id:"champion",category:"livestock",name:"The Champion Experience",price:75,desc:"Hot shots while preparing, show-ring action, a pop-up studio portrait package and candid moments throughout the show."},
-    {id:"portrait",category:"portraits",name:"The Portrait Experience",price:25,desc:"A pop-up studio portrait session with individual portraits alongside your animal, edited and delivered in a private gallery."},
-    {id:"hotshots-1",category:"hotshots",name:"1 Digital Image",price:10,desc:"One selected hot shot digital image."},
-    {id:"hotshots-3",category:"hotshots",name:"3 Digital Images",price:25,desc:"Three selected hot shot digital images."},
-    {id:"hotshots-5",category:"hotshots",name:"5 Digital Images",price:35,desc:"Five selected hot shot digital images."},
-    {id:"hotshots-gallery",category:"hotshots",name:"Full Individual Gallery",price:55,desc:"Your full individual hot shot gallery, with more than five digital images."}
+    {id:"contest",category:"livestock",name:"Individual Contest Coverage",priceLabel:"$15",desc:"One exhibitor, one contest, professionally edited digital images and a private gallery after the show."},
+    {id:"showmanship",category:"livestock",name:"Showmanship Collection",priceLabel:"$25",desc:"Showmanship coverage with professionally edited images and a private gallery after the show."},
+    {id:"show-ring",category:"livestock",name:"The Show Ring",priceLabel:"$35",desc:"One scheduled class captured, with professionally edited images and a private gallery."},
+    {id:"champion",category:"livestock",name:"The Champion Experience",priceLabel:"$75",desc:"Hot shots while preparing, show-ring action, a pop-up studio portrait package and candid moments throughout the show."},
+    {id:"hotshots-1",category:"livestock",name:"Hotshots Only — 1 Digital Image",priceLabel:"$10",desc:"One selected hot shot digital image."},
+    {id:"hotshots-3",category:"livestock",name:"Hotshots Only — 3 Digital Images",priceLabel:"$25",desc:"Three selected hot shot digital images."},
+    {id:"hotshots-5",category:"livestock",name:"Hotshots Only — 5 Digital Images",priceLabel:"$35",desc:"Five selected hot shot digital images."},
+    {id:"hotshots-gallery",category:"livestock",name:"Hotshots Only — Full Individual Gallery",priceLabel:"$55",desc:"Your full individual hot shot gallery, with more than five digital images."},
+    {id:"sports-athlete",category:"sports",name:"Individual Athlete Action Session",priceLabel:"Contact for pricing",desc:"Action photography focused on one athlete."},
+    {id:"sports-team",category:"sports",name:"Team Photography",priceLabel:"Contact for pricing",desc:"Photography for your team."},
+    {id:"sports-portrait",category:"sports",name:"Individual Sports Portraits",priceLabel:"Contact for pricing",desc:"Individual portraits celebrating your athlete."},
+    {id:"sports-game",category:"sports",name:"Game / Tournament Coverage",priceLabel:"Contact for pricing",desc:"Action coverage during a game or tournament."},
+    {id:"senior-portrait",category:"senior",name:"Senior Portrait Session",priceLabel:"Contact for pricing",desc:"A senior portrait session with location options."},
+    {id:"senior-capgown",category:"senior",name:"Cap & Gown Session",priceLabel:"Contact for pricing",desc:"Celebrate graduation with cap-and-gown portraits."},
+    {id:"senior-announcements",category:"senior",name:"Graduation Announcements",priceLabel:"Contact for pricing",desc:"Custom graduation announcement design and printing."},
+    {id:"senior-custom",category:"senior",name:"Custom Senior Packages",priceLabel:"Contact for pricing",desc:"A senior package tailored to your ideas."},
+    {id:"portrait",category:"portraits",name:"The Portrait Experience",priceLabel:"$25",desc:"A pop-up studio portrait session with individual portraits alongside your animal, edited and delivered in a private gallery."},
+    {id:"portrait-individual",category:"portraits",name:"Individual Portraits",priceLabel:"Contact for pricing",desc:"A portrait session for one person."},
+    {id:"portrait-family",category:"portraits",name:"Family Sessions",priceLabel:"Contact for pricing",desc:"Portraits of the people who mean the most."},
+    {id:"portrait-couples",category:"portraits",name:"Couples",priceLabel:"Contact for pricing",desc:"A session celebrating you together."},
+    {id:"portrait-children",category:"portraits",name:"Children",priceLabel:"Contact for pricing",desc:"Portraits capturing your child's personality."},
+    {id:"portrait-special",category:"portraits",name:"Special Occasions",priceLabel:"Contact for pricing",desc:"Portraits for life's special milestones."},
+    {id:"event-birthday",category:"events",name:"Birthday Parties",priceLabel:"Contact for pricing",desc:"Coverage of birthday celebrations."},
+    {id:"event-special",category:"events",name:"Special Events",priceLabel:"Contact for pricing",desc:"Photography for your special event."},
+    {id:"event-community",category:"events",name:"Community Events",priceLabel:"Contact for pricing",desc:"Capture the people and moments that bring the community together."},
+    {id:"event-other",category:"events",name:"Other Event Coverage",priceLabel:"Contact for pricing",desc:"Tell Maria about the event you would like photographed."},
+    {id:"print-photo",category:"printing",name:"Photo Prints",priceLabel:"Contact for pricing",desc:"Order prints of your photographs or have your own photos printed."},
+    {id:"print-banners",category:"printing",name:"Banners",priceLabel:"Contact for pricing",desc:"Custom banners using your photos or design."},
+    {id:"print-cards",category:"printing",name:"Business Cards",priceLabel:"Contact for pricing",desc:"Custom business card design and printing."},
+    {id:"print-holiday",category:"printing",name:"Holiday Cards",priceLabel:"Contact for pricing",desc:"Personalized holiday cards using your photos."},
+    {id:"print-graduation",category:"printing",name:"Graduation Announcements",priceLabel:"Contact for pricing",desc:"Custom graduation announcement design and printing."},
+    {id:"print-custom",category:"printing",name:"Custom Printing Requests",priceLabel:"Contact for pricing",desc:"Have another print idea? Share the details with Maria."}
   ];
   let monthCursor = new Date(); monthCursor.setDate(1);
   let selectedDate = "";
@@ -38,7 +61,7 @@
     const select = $("#servicePackage");
     if (!category || !select) return;
     const available = services.filter(service => service.category === category.value);
-    select.innerHTML = available.map(service => '<option value="' + service.id + '">' + service.name + ' — $' + service.price + '</option>').join("");
+    select.innerHTML = available.map(service => '<option value="' + service.id + '">' + service.name + ' — ' + service.priceLabel + '</option>').join("");
     renderServiceDescription();
     updatePortraitLocation();
   }
@@ -52,7 +75,7 @@
   function updatePortraitLocation() {
     const wrap = $("#locationChoice");
     const location = $("#sessionLocation");
-    const isPortrait = $("#serviceCategory")?.value === "portraits";
+    const isPortrait = ["portraits","senior"].includes($("#serviceCategory")?.value);
     if (wrap) wrap.hidden = !isPortrait;
     if (location) {
       location.required = false;
