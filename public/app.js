@@ -7,6 +7,7 @@
     {id:"showmanship",category:"livestock",name:"Showmanship Collection",priceLabel:"$25",desc:"Showmanship coverage with professionally edited images and a private gallery after the show."},
     {id:"show-ring",category:"livestock",name:"The Show Ring",priceLabel:"$35",desc:"One scheduled class captured, with professionally edited images and a private gallery."},
     {id:"champion",category:"livestock",name:"The Champion Experience",priceLabel:"$75",desc:"Hot shots while preparing, show-ring action, a pop-up studio portrait package and candid moments throughout the show."},
+    {id:"show-day",category:"livestock",name:"The Show Day Package",priceLabel:"$55",desc:"One scheduled show-ring class and a pop-up studio portrait session, with professionally edited digital images delivered in a private gallery."},
     {id:"hotshots-1",category:"livestock",name:"Hotshots Only — 1 Digital Image",priceLabel:"$10",desc:"One selected hot shot digital image."},
     {id:"hotshots-3",category:"livestock",name:"Hotshots Only — 3 Digital Images",priceLabel:"$25",desc:"Three selected hot shot digital images."},
     {id:"hotshots-5",category:"livestock",name:"Hotshots Only — 5 Digital Images",priceLabel:"$35",desc:"Five selected hot shot digital images."},
