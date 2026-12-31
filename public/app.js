@@ -142,6 +142,42 @@
     loadTimes();
   }
 
+  function renderQuickPackages() {
+    const category = $("#quickCategory"), select = $("#quickPackage");
+    if (!category || !select) return;
+    select.innerHTML = services.filter(service => service.category === category.value)
+      .map(service => '<option value="' + service.id + '">' + service.name + ' — ' + service.priceLabel + '</option>').join("");
+  }
+  $("#quickCategory")?.addEventListener("change", renderQuickPackages);
+  $("#quickAddForm")?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget, message = $("#quickAddMessage");
+    const token = $("#adminKey")?.value || "";
+    if (!token) {
+      message.textContent = "Please enter your Admin access key on the Performance page first.";
+      return;
+    }
+    message.textContent = "Saving appointment…";
+    const data = Object.fromEntries(new FormData(form).entries());
+    const service = services.find(item => item.id === data.service_id);
+    data.service_name = service?.name || data.service_id;
+    data.service_description = service?.desc || "";
+    data.price_cents = service?.priceLabel?.startsWith("$") ? Math.round(Number(service.priceLabel.replace("$","")) * 100) : 0;
+    try {
+      const response = await fetch("/api/admin/quick-add", {
+        method:"POST", headers:{"content-type":"application/json","x-admin-token":token},
+        body:JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not save appointment.");
+      message.textContent = "Appointment saved and added to your calendar!";
+      form.reset();
+      renderQuickPackages();
+      monthCursor = new Date(data.session_date + "T12:00:00");
+      await loadMonth();
+      if ($("#loadStats")) $("#loadStats").click();
+    } catch (error) { message.textContent = error.message; }
+  });
   $("#serviceCategory")?.addEventListener("change", renderPackages);
   $("#servicePackage")?.addEventListener("change", renderServiceDescription);
   $("#prevMonth")?.addEventListener("click", () => { monthCursor.setMonth(monthCursor.getMonth()-1); loadMonth(); });
