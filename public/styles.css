@@ -50,3 +50,15 @@ body{background:#f6f4f4;color:#292629}
  .mobile-tabs a{flex:1;text-decoration:none;color:#94898d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.mobile-tabs a span{font-size:19px;line-height:1}.mobile-tabs a small{font-size:9px;font-weight:600}.mobile-tabs a.active{color:#8e2633}
  .contact-band{display:flex!important;flex-direction:column;align-items:flex-start}.app-main footer{padding-bottom:20px}
 }
+
+.quick-add-panel{max-width:none;margin:0 0 16px;padding:18px 22px;box-shadow:none}
+.quick-add-panel summary{cursor:pointer;list-style:none;font-weight:700;font-size:14px;color:#8e2633}
+.quick-add-panel summary::-webkit-details-marker{display:none}
+.quick-add-panel summary>span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#f8edef;margin-right:8px}
+.quick-add-panel summary small{display:block;margin:5px 0 0 38px;color:#8e8588;font-size:10px;font-weight:400}
+.quick-add-form{padding-top:18px}
+.quick-add-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+.quick-add-form label{display:block;font-size:12px;font-weight:700;color:#51494c;margin-bottom:12px}
+.quick-add-form input,.quick-add-form select,.quick-add-form textarea{display:block;width:100%;border:1px solid #e5dadd;border-radius:6px;padding:11px;margin-top:6px;font:14px 'DM Sans';background:white;color:var(--ink)}
+.quick-add-form input:focus,.quick-add-form select:focus,.quick-add-form textarea:focus{outline:2px solid #d9a9af;border-color:var(--red)}
+@media(max-width:680px){.quick-add-grid{grid-template-columns:1fr 1fr}}
