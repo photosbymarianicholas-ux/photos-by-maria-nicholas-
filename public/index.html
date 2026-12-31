@@ -38,6 +38,40 @@
     <article class="dash-stat"><div class="stat-top"><span>Paid revenue</span><span class="stat-symbol">$</span></div><strong id="dashRevenue">—</strong><small>Payments received</small></article>
     <article class="dash-stat"><div class="stat-top"><span>Next session</span><span class="stat-symbol">◷</span></div><strong class="next-session" id="dashNext">—</strong><small>Upcoming appointment</small></article>
   </div>
+  <details class="panel quick-add-panel" id="quickAddPanel">
+    <summary><span>＋</span> Quick Add Appointment <small>For customers booking in person</small></summary>
+    <form id="quickAddForm" class="quick-add-form">
+      <div class="quick-add-grid">
+        <label>Customer name<input name="customer_name" required placeholder="Customer's name"></label>
+        <label>Phone number (optional)<input name="phone" type="tel" placeholder="Phone number"></label>
+        <label>Session type<select id="quickCategory" required><option value="livestock">Livestock & Show</option><option value="sports">Sports</option><option value="senior">Senior & Graduation</option><option value="portraits">Portraits</option><option value="events">Events</option><option value="printing">Custom Printing</option></select></label>
+        <label>Package<select id="quickPackage" name="service_id" required></select></label>
+        <label>Date<input type="date" name="session_date" id="quickDate" required></label>
+        <label>Time<input type="time" name="session_time" id="quickTime" required></label>
+      </div>
+      <label>Notes (optional)<textarea name="notes" rows="2" placeholder="Any details to remember…"></textarea></label>
+      <p class="small muted">This adds the appointment directly to your calendar as confirmed. Use your admin access key from the Performance page.</p>
+      <button class="btn" type="submit">Save appointment to calendar</button>
+      <p class="message" id="quickAddMessage" role="status"></p>
+    </form>
+  </details>
+  <details class="panel quick-add-panel" id="quickAddPanel">
+    <summary><span>＋</span> Quick Add Appointment <small>For customers booking in person</small></summary>
+    <form id="quickAddForm" class="quick-add-form">
+      <div class="quick-add-grid">
+        <label>Customer name<input name="customer_name" required placeholder="Customer's name"></label>
+        <label>Phone number (optional)<input name="phone" type="tel" placeholder="Phone number"></label>
+        <label>Session type<select id="quickCategory" required><option value="livestock">Livestock & Show</option><option value="sports">Sports</option><option value="senior">Senior & Graduation</option><option value="portraits">Portraits</option><option value="events">Events</option><option value="printing">Custom Printing</option></select></label>
+        <label>Package<select id="quickPackage" name="service_id" required></select></label>
+        <label>Date<input type="date" name="session_date" id="quickDate" required></label>
+        <label>Time<input type="time" name="session_time" id="quickTime" required></label>
+      </div>
+      <label>Notes (optional)<textarea name="notes" rows="2" placeholder="Any details to remember…"></textarea></label>
+      <p class="small muted">This adds the appointment directly to your calendar as confirmed. Use your admin access key from the Performance page.</p>
+      <button class="btn" type="submit">Save appointment to calendar</button>
+      <p class="message" id="quickAddMessage" role="status"></p>
+    </form>
+  </details>
   <div class="dashboard-columns">
     <article class="panel dash-panel"><div class="panel-title-row"><div><p class="eyebrow">QUICK ACTIONS</p><h3>What would you like to do?</h3></div></div>
       <div class="quick-actions">
